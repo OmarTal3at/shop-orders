@@ -23,7 +23,14 @@
 <main id="app" hidden>
   <header>
     <h1 data-t="title"></h1>
-    <div class="actions"><button class="lang"></button><button id="signout" data-t="signout"></button></div>
+    <div class="actions"><button class="lang"></button><details id="profile">
+        <summary aria-label="Account"><span id="initial">?</span><img id="photo" alt="" referrerpolicy="no-referrer" hidden></summary>
+        <div class="menu">
+          <b id="username"></b>
+          <span id="email" class="muted"></span>
+          <button id="signout" class="danger" data-t="signout"></button>
+        </div>
+      </details></div>
   </header>
   <nav>
     <button data-tab="dash" data-t="dashboard" aria-selected="true"></button>

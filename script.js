@@ -151,8 +151,23 @@ form.onsubmit=async e=>{
   const o=editing?{...editing,...d}:{id:newId,date:new Date().toISOString(),...d};
   if(await run("saving",async()=>{await saveOrder(o,!editing);$("dialog").close();await reload()})) return;
 };
+// The picture and name are extras, so a failure here never blocks sign-in.
+async function showProfile(){
+  try{
+    const u=(await api("https://www.googleapis.com/drive/v3/about?fields=user(displayName,emailAddress,photoLink)")).user;
+    $("username").textContent=u.displayName||"";
+    $("email").textContent=u.emailAddress||"";
+    $("initial").textContent=(u.displayName||u.emailAddress||"?").charAt(0).toUpperCase();
+    if(u.photoLink){
+      $("photo").onload=()=>{$("photo").hidden=false;$("initial").hidden=true};
+      $("photo").src=u.photoLink;
+    }
+  }catch{}
+}
+document.addEventListener("click",e=>{if(!$("profile").contains(e.target)) $("profile").open=false});
+document.addEventListener("keydown",e=>{if(e.key==="Escape") $("profile").open=false});
 async function enter(){
-  await connect(); await reload();
+  await connect(); await reload(); await showProfile();
   showTab("dash"); $("login").hidden=true; $("app").hidden=false;
 }
 $("signin").onclick=()=>run("loading",enter,"select_account");
