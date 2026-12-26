@@ -1,6 +1,6 @@
 const T = {
- en:{manualhint:"Open the browser menu ⋮, then tap Add to Home screen or Install app",installtitle:"Install Sahm",install:"Install",installhint:"Add to your home screen for one-tap access",ioshint:"Tap Share, then Add to Home Screen",dashboard:"Dashboard",theme:"Theme",themename:"Charcoal, Forest and Crimson",themenote:"The app's theme",welcome:"Track your shop's orders, payments and deliveries.",toship:"To ship",signin:"Sign in with Google",signout:"Sign out",refresh:"Refresh",opensheet:"Open my Google Sheet",loading:"Loading…",saving:"Saving…",saved:"Saved",expired:"Sign-in failed or ended. Please try again.",scope:"Please sign in again and allow access to Google Drive files.",header:"The sheet's column titles were changed. Restore them, then press Refresh.",gone:"This order is no longer in the sheet. Press Refresh.",neterr:"Not saved or loaded. ",title:"Sahm",today:"Today's sales",owed:"Still unpaid",add:"+ New order",search:"Search name, phone or item",all:"All orders",unpaid:"Unpaid only",customer:"Customer",phone:"Phone",address:"Address",item:"Item",price:"Price (EGP)",payment:"Payment",delivery:"Delivery",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",confirm:"Delete this order?",empty:"No orders to show",fail:"Not saved. Browser storage is blocked or full.",bad:"Could not read saved orders. Saving is off to protect them.",waiting:"Waiting",cod:"Cash on delivery",paid:"Paid",preparing:"Preparing",shipped:"Shipped",delivered:"Delivered",hold:"On hold",cancelled:"Cancelled",other:"العربية"},
- ar:{manualhint:"افتح قائمة المتصفح ⋮ ثم اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق",installtitle:"ثبّت تطبيق سهم",install:"تثبيت",installhint:"أضفه للشاشة الرئيسية وافتحه بضغطة",ioshint:"اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية",dashboard:"لوحة التحكم",theme:"المظهر",themename:"فحمي وأخضر وقرمزي",themenote:"مظهر التطبيق",welcome:"تابع طلبات متجرك والمدفوعات والتوصيل.",toship:"بانتظار الشحن",signin:"تسجيل الدخول بجوجل",signout:"تسجيل الخروج",refresh:"تحديث",opensheet:"افتح ملف جوجل شيت",loading:"جارٍ التحميل…",saving:"جارٍ الحفظ…",saved:"تم الحفظ",expired:"فشل تسجيل الدخول أو انتهت الجلسة. حاول مرة أخرى.",scope:"سجّل الدخول مرة أخرى واسمح بالوصول إلى ملفات Drive.",header:"تم تغيير عناوين الأعمدة في الملف. أعدها ثم اضغط تحديث.",gone:"هذا الطلب لم يعد في الملف. اضغط تحديث.",neterr:"لم يتم الحفظ أو التحميل. ",title:"سهم",today:"مبيعات اليوم",owed:"لم يُدفع بعد",add:"+ طلب جديد",search:"ابحث بالاسم أو الهاتف أو المنتج",all:"كل الطلبات",unpaid:"غير المدفوعة فقط",customer:"العميل",phone:"الهاتف",address:"العنوان",item:"المنتج",price:"السعر (جنيه)",payment:"الدفع",delivery:"التوصيل",save:"حفظ",cancel:"إلغاء",edit:"تعديل",del:"حذف",confirm:"حذف هذا الطلب؟",empty:"لا توجد طلبات",fail:"لم يتم الحفظ. تخزين المتصفح ممتلئ أو محظور.",bad:"تعذرت قراءة الطلبات المحفوظة. أُوقف الحفظ لحمايتها.",waiting:"في الانتظار",cod:"الدفع عند الاستلام",paid:"مدفوع",preparing:"قيد التجهيز",shipped:"تم الشحن",delivered:"تم التسليم",hold:"معلق",cancelled:"ملغي",other:"English"}
+ en:{wa:"WhatsApp",call:"Call",msg:"Hello {name}, your order is confirmed ✅\nItem: {item}\nPrice: {price} EGP\n{pay}\nThank you!",msgpaid:"Payment received.",msgcod:"Payment is cash on delivery.",msgwaiting:"Payment is still pending.",manualhint:"Open the browser menu ⋮, then tap Add to Home screen or Install app",installtitle:"Install Sahm",install:"Install",installhint:"Add to your home screen for one-tap access",ioshint:"Tap Share, then Add to Home Screen",dashboard:"Dashboard",theme:"Theme",themename:"Charcoal, Forest and Crimson",themenote:"The app's theme",welcome:"Track your shop's orders, payments and deliveries.",toship:"To ship",signin:"Sign in with Google",signout:"Sign out",refresh:"Refresh",opensheet:"Open my Google Sheet",loading:"Loading…",saving:"Saving…",saved:"Saved",expired:"Sign-in failed or ended. Please try again.",scope:"Please sign in again and allow access to Google Drive files.",header:"The sheet's column titles were changed. Restore them, then press Refresh.",gone:"This order is no longer in the sheet. Press Refresh.",neterr:"Not saved or loaded. ",title:"Sahm",today:"Today's sales",owed:"Still unpaid",add:"+ New order",search:"Search name, phone or item",all:"All orders",unpaid:"Unpaid only",customer:"Customer",phone:"Phone",address:"Address",item:"Item",price:"Price (EGP)",payment:"Payment",delivery:"Delivery",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",confirm:"Delete this order?",empty:"No orders to show",fail:"Not saved. Browser storage is blocked or full.",bad:"Could not read saved orders. Saving is off to protect them.",waiting:"Waiting",cod:"Cash on delivery",paid:"Paid",preparing:"Preparing",shipped:"Shipped",delivered:"Delivered",hold:"On hold",cancelled:"Cancelled",other:"العربية"},
+ ar:{wa:"واتساب",call:"اتصال",msg:"أهلاً {name}، تم تأكيد طلبك ✅\nالمنتج: {item}\nالسعر: {price} جنيه\n{pay}\nشكراً لك!",msgpaid:"تم استلام الدفع.",msgcod:"الدفع عند الاستلام.",msgwaiting:"في انتظار الدفع.",manualhint:"افتح قائمة المتصفح ⋮ ثم اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق",installtitle:"ثبّت تطبيق سهم",install:"تثبيت",installhint:"أضفه للشاشة الرئيسية وافتحه بضغطة",ioshint:"اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية",dashboard:"لوحة التحكم",theme:"المظهر",themename:"فحمي وأخضر وقرمزي",themenote:"مظهر التطبيق",welcome:"تابع طلبات متجرك والمدفوعات والتوصيل.",toship:"بانتظار الشحن",signin:"تسجيل الدخول بجوجل",signout:"تسجيل الخروج",refresh:"تحديث",opensheet:"افتح ملف جوجل شيت",loading:"جارٍ التحميل…",saving:"جارٍ الحفظ…",saved:"تم الحفظ",expired:"فشل تسجيل الدخول أو انتهت الجلسة. حاول مرة أخرى.",scope:"سجّل الدخول مرة أخرى واسمح بالوصول إلى ملفات Drive.",header:"تم تغيير عناوين الأعمدة في الملف. أعدها ثم اضغط تحديث.",gone:"هذا الطلب لم يعد في الملف. اضغط تحديث.",neterr:"لم يتم الحفظ أو التحميل. ",title:"سهم",today:"مبيعات اليوم",owed:"لم يُدفع بعد",add:"+ طلب جديد",search:"ابحث بالاسم أو الهاتف أو المنتج",all:"كل الطلبات",unpaid:"غير المدفوعة فقط",customer:"العميل",phone:"الهاتف",address:"العنوان",item:"المنتج",price:"السعر (جنيه)",payment:"الدفع",delivery:"التوصيل",save:"حفظ",cancel:"إلغاء",edit:"تعديل",del:"حذف",confirm:"حذف هذا الطلب؟",empty:"لا توجد طلبات",fail:"لم يتم الحفظ. تخزين المتصفح ممتلئ أو محظور.",bad:"تعذرت قراءة الطلبات المحفوظة. أُوقف الحفظ لحمايتها.",waiting:"في الانتظار",cod:"الدفع عند الاستلام",paid:"مدفوع",preparing:"قيد التجهيز",shipped:"تم الشحن",delivered:"تم التسليم",hold:"معلق",cancelled:"ملغي",other:"English"}
 };
 const PAY=["waiting","cod","paid"], SHIP=["preparing","shipped","delivered","hold","cancelled"];
 const $=id=>document.getElementById(id), form=$("form");
@@ -107,6 +107,31 @@ function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefine
 function options(select,keys){const v=select.value;select.replaceChildren(...keys.map(k=>new Option(T[lang][k],k)));if(keys.includes(v))select.value=v}
 const money=n=>n.toLocaleString("en-EG")+" EGP";
 
+// Turns a typed Egyptian number into the international form WhatsApp needs.
+function intlPhone(raw){
+  let n=String(raw||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  const plus=n.trim().startsWith("+");
+  n=n.replace(/\D/g,"");
+  if(n.startsWith("00")) return n.slice(2);
+  if(plus) return n;
+  if(/^0\d{9,10}$/.test(n)) return "20"+n.slice(1);
+  if(/^1\d{9}$/.test(n)) return "20"+n;
+  return n;
+}
+function contactRow(o){
+  const t=T[lang], phone=intlPhone(o.phone);
+  if(phone.length<8) return "";
+  const row=el("div",undefined,"contact");
+  const wa=el("a",t.wa,"wa"), call=el("a",t.call,"call");
+  const values={name:o.customer,item:o.item,price:o.price.toLocaleString("en-EG"),pay:t["msg"+o.payment]||""};
+  // A cancelled order opens an empty chat instead of a confirmation.
+  const text=o.delivery==="cancelled"?"":t.msg.replace(/\{(\w+)\}/g,(m,k)=>values[k]);
+  wa.href="https://wa.me/"+phone+(text?"?text="+encodeURIComponent(text):"");
+  wa.target="_blank"; wa.rel="noopener";
+  call.href="tel:+"+phone;
+  row.append(wa,call);
+  return row;
+}
 function render(){
   const t=T[lang], q=$("search").value.trim().toLowerCase(), f=$("filter").value;
   const live=orders.filter(o=>o.delivery!=="cancelled"), day=new Date().toDateString();
@@ -126,7 +151,7 @@ function render(){
     top.append(el("span",o.customer),el("span",money(o.price)));
     card.append(top,el("div",o.item),el("div",[o.phone,o.address].filter(Boolean).join(" · "),"muted"),
       el("span",t[o.payment]||o.payment,"badge "+o.payment),el("span",t[o.delivery]||o.delivery,"badge "+o.delivery),
-      el("div",new Date(o.date).toLocaleDateString("en-GB"),"muted"),actions);
+      el("div",new Date(o.date).toLocaleDateString("en-GB"),"muted"),contactRow(o),actions);
     return card;
   }));
   if(!shown.length) $("list").append(el("p",t.empty));
