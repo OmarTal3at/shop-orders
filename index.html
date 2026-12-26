@@ -32,6 +32,8 @@
         <div class="menu">
           <b id="username"></b>
           <span id="email" class="muted"></span>
+          <label><span data-t="shopname"></span><input id="shopname" maxlength="50"></label>
+          <button id="saveshop" class="primary" data-t="saveshop"></button>
           <button id="signout" class="danger" data-t="signout"></button>
         </div>
       </details></div>
@@ -72,7 +74,10 @@
     <label><span data-t="phone"></span><input name="phone" type="tel"></label>
     <label><span data-t="address"></span><textarea name="address" rows="2"></textarea></label>
     <label><span data-t="item"></span><input name="item" required></label>
+    <label><span data-t="qty"></span><input name="qty" type="number" min="1" step="1" value="1" required></label>
     <label><span data-t="price"></span><input name="price" type="number" min="0" step="0.01" required></label>
+    <label><span data-t="fee"></span><input name="fee" type="number" min="0" step="0.01" value="0"></label>
+    <label><span data-t="notes"></span><textarea name="notes" rows="2"></textarea></label>
     <label><span data-t="payment"></span><select name="payment" required></select></label>
     <label><span data-t="delivery"></span><select name="delivery" required></select></label>
     <div class="actions">

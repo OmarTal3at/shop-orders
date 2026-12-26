@@ -1,16 +1,17 @@
 const T = {
- en:{wa:"WhatsApp",call:"Call",msg:"Hello {name}, your order is confirmed ✅\nItem: {item}\nPrice: {price} EGP\n{pay}\nThank you!",msgpaid:"Payment received.",msgcod:"Payment is cash on delivery.",msgwaiting:"Payment is still pending.",manualhint:"Open the browser menu ⋮, then tap Add to Home screen or Install app",installtitle:"Install Sahm",install:"Install",installhint:"Add to your home screen for one-tap access",ioshint:"Tap Share, then Add to Home Screen",dashboard:"Dashboard",theme:"Theme",themename:"Charcoal, Forest and Crimson",themenote:"The app's theme",welcome:"Track your shop's orders, payments and deliveries.",toship:"To ship",signin:"Sign in with Google",signout:"Sign out",refresh:"Refresh",opensheet:"Open my Google Sheet",loading:"Loading…",saving:"Saving…",saved:"Saved",expired:"Sign-in failed or ended. Please try again.",scope:"Please sign in again and allow access to Google Drive files.",header:"The sheet's column titles were changed. Restore them, then press Refresh.",gone:"This order is no longer in the sheet. Press Refresh.",neterr:"Not saved or loaded. ",title:"Sahm",today:"Today's sales",owed:"Still unpaid",add:"+ New order",search:"Search name, phone or item",all:"All orders",unpaid:"Unpaid only",customer:"Customer",phone:"Phone",address:"Address",item:"Item",price:"Price (EGP)",payment:"Payment",delivery:"Delivery",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",confirm:"Delete this order?",empty:"No orders to show",fail:"Not saved. Browser storage is blocked or full.",bad:"Could not read saved orders. Saving is off to protect them.",waiting:"Waiting",cod:"Cash on delivery",paid:"Paid",preparing:"Preparing",shipped:"Shipped",delivered:"Delivered",hold:"On hold",cancelled:"Cancelled",other:"العربية"},
- ar:{wa:"واتساب",call:"اتصال",msg:"أهلاً {name}، تم تأكيد طلبك ✅\nالمنتج: {item}\nالسعر: {price} جنيه\n{pay}\nشكراً لك!",msgpaid:"تم استلام الدفع.",msgcod:"الدفع عند الاستلام.",msgwaiting:"في انتظار الدفع.",manualhint:"افتح قائمة المتصفح ⋮ ثم اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق",installtitle:"ثبّت تطبيق سهم",install:"تثبيت",installhint:"أضفه للشاشة الرئيسية وافتحه بضغطة",ioshint:"اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية",dashboard:"لوحة التحكم",theme:"المظهر",themename:"فحمي وأخضر وقرمزي",themenote:"مظهر التطبيق",welcome:"تابع طلبات متجرك والمدفوعات والتوصيل.",toship:"بانتظار الشحن",signin:"تسجيل الدخول بجوجل",signout:"تسجيل الخروج",refresh:"تحديث",opensheet:"افتح ملف جوجل شيت",loading:"جارٍ التحميل…",saving:"جارٍ الحفظ…",saved:"تم الحفظ",expired:"فشل تسجيل الدخول أو انتهت الجلسة. حاول مرة أخرى.",scope:"سجّل الدخول مرة أخرى واسمح بالوصول إلى ملفات Drive.",header:"تم تغيير عناوين الأعمدة في الملف. أعدها ثم اضغط تحديث.",gone:"هذا الطلب لم يعد في الملف. اضغط تحديث.",neterr:"لم يتم الحفظ أو التحميل. ",title:"سهم",today:"مبيعات اليوم",owed:"لم يُدفع بعد",add:"+ طلب جديد",search:"ابحث بالاسم أو الهاتف أو المنتج",all:"كل الطلبات",unpaid:"غير المدفوعة فقط",customer:"العميل",phone:"الهاتف",address:"العنوان",item:"المنتج",price:"السعر (جنيه)",payment:"الدفع",delivery:"التوصيل",save:"حفظ",cancel:"إلغاء",edit:"تعديل",del:"حذف",confirm:"حذف هذا الطلب؟",empty:"لا توجد طلبات",fail:"لم يتم الحفظ. تخزين المتصفح ممتلئ أو محظور.",bad:"تعذرت قراءة الطلبات المحفوظة. أُوقف الحفظ لحمايتها.",waiting:"في الانتظار",cod:"الدفع عند الاستلام",paid:"مدفوع",preparing:"قيد التجهيز",shipped:"تم الشحن",delivered:"تم التسليم",hold:"معلق",cancelled:"ملغي",other:"English"}
+ en:{qty:"Quantity",fee:"Delivery fee (EGP)",notes:"Notes (not sent to the customer)",shopname:"Shop name",saveshop:"Save name",delivery_fee:"Delivery",from:" from {shop}",wa:"WhatsApp",call:"Call",msg:"Hello {name}, your order{from} is confirmed ✅\nItem: {item} × {qty}\nDelivery: {fee} EGP\nTotal: {total} EGP\n{pay}\nThank you!",msgpaid:"Payment received.",msgcod:"Payment is cash on delivery.",msgwaiting:"Payment is still pending.",manualhint:"Open the browser menu ⋮, then tap Add to Home screen or Install app",installtitle:"Install Sahm",install:"Install",installhint:"Add to your home screen for one-tap access",ioshint:"Tap Share, then Add to Home Screen",dashboard:"Dashboard",theme:"Theme",themename:"Charcoal, Forest and Crimson",themenote:"The app's theme",welcome:"Track your shop's orders, payments and deliveries.",toship:"To ship",signin:"Sign in with Google",signout:"Sign out",refresh:"Refresh",opensheet:"Open my Google Sheet",loading:"Loading…",saving:"Saving…",saved:"Saved",expired:"Sign-in failed or ended. Please try again.",scope:"Please sign in again and allow access to Google Drive files.",header:"The sheet's column titles were changed. Restore them, then press Refresh.",gone:"This order is no longer in the sheet. Press Refresh.",neterr:"Not saved or loaded. ",title:"Sahm",today:"Today's sales",owed:"Still unpaid",add:"+ New order",search:"Search name, phone or item",all:"All orders",unpaid:"Unpaid only",customer:"Customer",phone:"Phone",address:"Address",item:"Item",price:"Price per item (EGP)",payment:"Payment",delivery:"Delivery",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",confirm:"Delete this order?",empty:"No orders to show",fail:"Not saved. Browser storage is blocked or full.",bad:"Could not read saved orders. Saving is off to protect them.",waiting:"Waiting",cod:"Cash on delivery",paid:"Paid",preparing:"Preparing",shipped:"Shipped",delivered:"Delivered",hold:"On hold",cancelled:"Cancelled",other:"العربية"},
+ ar:{qty:"الكمية",fee:"مصاريف التوصيل (جنيه)",notes:"ملاحظات (لا تُرسل للعميل)",shopname:"اسم المتجر",saveshop:"حفظ الاسم",delivery_fee:"التوصيل",from:" من {shop}",wa:"واتساب",call:"اتصال",msg:"أهلاً {name}، تم تأكيد طلبك{from} ✅\nالمنتج: {item} × {qty}\nالتوصيل: {fee} جنيه\nالإجمالي: {total} جنيه\n{pay}\nشكراً لك!",msgpaid:"تم استلام الدفع.",msgcod:"الدفع عند الاستلام.",msgwaiting:"في انتظار الدفع.",manualhint:"افتح قائمة المتصفح ⋮ ثم اختر إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق",installtitle:"ثبّت تطبيق سهم",install:"تثبيت",installhint:"أضفه للشاشة الرئيسية وافتحه بضغطة",ioshint:"اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية",dashboard:"لوحة التحكم",theme:"المظهر",themename:"فحمي وأخضر وقرمزي",themenote:"مظهر التطبيق",welcome:"تابع طلبات متجرك والمدفوعات والتوصيل.",toship:"بانتظار الشحن",signin:"تسجيل الدخول بجوجل",signout:"تسجيل الخروج",refresh:"تحديث",opensheet:"افتح ملف جوجل شيت",loading:"جارٍ التحميل…",saving:"جارٍ الحفظ…",saved:"تم الحفظ",expired:"فشل تسجيل الدخول أو انتهت الجلسة. حاول مرة أخرى.",scope:"سجّل الدخول مرة أخرى واسمح بالوصول إلى ملفات Drive.",header:"تم تغيير عناوين الأعمدة في الملف. أعدها ثم اضغط تحديث.",gone:"هذا الطلب لم يعد في الملف. اضغط تحديث.",neterr:"لم يتم الحفظ أو التحميل. ",title:"سهم",today:"مبيعات اليوم",owed:"لم يُدفع بعد",add:"+ طلب جديد",search:"ابحث بالاسم أو الهاتف أو المنتج",all:"كل الطلبات",unpaid:"غير المدفوعة فقط",customer:"العميل",phone:"الهاتف",address:"العنوان",item:"المنتج",price:"سعر القطعة (جنيه)",payment:"الدفع",delivery:"التوصيل",save:"حفظ",cancel:"إلغاء",edit:"تعديل",del:"حذف",confirm:"حذف هذا الطلب؟",empty:"لا توجد طلبات",fail:"لم يتم الحفظ. تخزين المتصفح ممتلئ أو محظور.",bad:"تعذرت قراءة الطلبات المحفوظة. أُوقف الحفظ لحمايتها.",waiting:"في الانتظار",cod:"الدفع عند الاستلام",paid:"مدفوع",preparing:"قيد التجهيز",shipped:"تم الشحن",delivered:"تم التسليم",hold:"معلق",cancelled:"ملغي",other:"English"}
 };
 const PAY=["waiting","cod","paid"], SHIP=["preparing","shipped","delivered","hold","cancelled"];
 const $=id=>document.getElementById(id), form=$("form");
 let lang="en", orders=[], editing=null, newId=null, busy=false;
 const CLIENT_ID="861080125604-mschtcrasv3ff6a1qs952hir8k49gj9n.apps.googleusercontent.com";
 const SCOPE="https://www.googleapis.com/auth/drive.file";
-const HEAD=["ID","Date","Customer","Phone","Address","Item","Price","Payment","Delivery"];
-const KEYS=["id","date","customer","phone","address","item","price","payment","delivery"];
+const HEAD=["ID","Date","Customer","Phone","Address","Item","Price","Payment","Delivery","Quantity","Delivery fee","Notes","Total"];
+const KEYS=["id","date","customer","phone","address","item","price","payment","delivery","qty","fee","notes"];
 const SHEETS="https://sheets.googleapis.com/v4/spreadsheets/";
-let token=null, expires=0, tokenClient, waiting, sheet=null;
+let token=null, expires=0, tokenClient, waiting, sheet=null, shop="";
+const total=o=>Math.round((o.price*o.qty+o.fee)*100)/100;
 
 function remember(){try{localStorage.setItem("session",JSON.stringify({token,expires}))}catch{}}
 function forget(){token=null;try{localStorage.removeItem("session")}catch{}}
@@ -44,12 +45,13 @@ async function api(url,method="GET",body){
 }
 const range=a=>encodeURIComponent("'"+sheet.tab.replace(/'/g,"''")+"'!"+a);
 const values=a=>SHEETS+sheet.id+"/values/"+range(a);
-const writeRow=(n,row)=>api(values("A"+n+":I"+n)+"?valueInputOption=RAW","PUT",{values:[row]});
+const writeRow=(n,row)=>api(values("A"+n+":M"+n)+"?valueInputOption=RAW","PUT",{values:[row]});
 
 // Finds the sheet this app made earlier, or creates it on first sign-in.
 async function connect(){
   const q=encodeURIComponent("appProperties has { key='shopOrders' and value='1' } and trashed=false");
-  const found=await api("https://www.googleapis.com/drive/v3/files?q="+q+"&orderBy=createdTime&fields=files(id)");
+  const found=await api("https://www.googleapis.com/drive/v3/files?q="+q+"&orderBy=createdTime&fields=files(id,appProperties)");
+  shop=found.files[0]?.appProperties?.shopName||""; $("shopname").value=shop;
   const id=found.files[0]?.id || (await api("https://www.googleapis.com/drive/v3/files","POST",{name:"Sahm Orders",mimeType:"application/vnd.google-apps.spreadsheet",appProperties:{shopOrders:"1"}})).id;
   const meta=await api(SHEETS+id+"?fields=sheets.properties(sheetId,title)");
   const p=meta.sheets[0].properties;
@@ -57,17 +59,19 @@ async function connect(){
   $("sheetlink").href="https://docs.google.com/spreadsheets/d/"+id;
 }
 async function readRows(){
-  const rows=(await api(values("A:I")+"?valueRenderOption=UNFORMATTED_VALUE")).values||[];
+  const rows=(await api(values("A:M")+"?valueRenderOption=UNFORMATTED_VALUE")).values||[];
   if(!rows.length){await writeRow(1,HEAD); return [HEAD]}
-  if(HEAD.some((h,i)=>rows[0][i]!==h)) throw fail("header");
+  // Sheets made before quantity, fee and notes existed get the new titles added.
+  if(HEAD.some((h,i)=>rows[0][i]!==h && (i<9 || rows[0][i]))) throw fail("header");
+  if(HEAD.some((h,i)=>rows[0][i]!==h)) await writeRow(1,HEAD);
   return rows;
 }
 // The sheet holds readable English words; the app uses short codes.
 const code=(v,list)=>list.find(k=>T.en[k].toLowerCase()===String(v??"").trim().toLowerCase())||String(v??"");
-function toRow(o){return KEYS.map(k=>k==="payment"||k==="delivery"?T.en[o[k]]||o[k]:o[k]??"")}
+function toRow(o){return KEYS.map(k=>k==="payment"||k==="delivery"?T.en[o[k]]||o[k]:o[k]??"").concat(total(o))}
 function toOrder(r){
   const o=Object.fromEntries(KEYS.map((k,i)=>[k,String(r[i]??"")]));
-  o.price=Number(r[6])||0; o.payment=code(o.payment,PAY); o.delivery=code(o.delivery,SHIP);
+  o.price=Number(r[6])||0; o.qty=Number(r[9])||1; o.fee=Number(r[10])||0; o.payment=code(o.payment,PAY); o.delivery=code(o.delivery,SHIP);
   return o;
 }
 async function reload(){
@@ -79,7 +83,7 @@ const rowNumber=(rows,id)=>rows.findIndex((r,i)=>i>0 && String(r[0])===id)+1;
 async function saveOrder(o,isNew){
   const n=rowNumber(await readRows(),o.id);
   if(n) await writeRow(n,toRow(o));
-  else if(isNew) await api(values("A:I")+":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS","POST",{values:[toRow(o)]});
+  else if(isNew) await api(values("A:M")+":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS","POST",{values:[toRow(o)]});
   else throw fail("gone");
 }
 async function removeOrder(id){
@@ -123,7 +127,7 @@ function contactRow(o){
   if(phone.length<8) return "";
   const row=el("div",undefined,"contact");
   const wa=el("a",t.wa,"wa"), call=el("a",t.call,"call");
-  const values={name:o.customer,item:o.item,price:o.price.toLocaleString("en-EG"),pay:t["msg"+o.payment]||""};
+  const values={name:o.customer,item:o.item,qty:o.qty,fee:o.fee.toLocaleString("en-EG"),total:total(o).toLocaleString("en-EG"),from:shop?t.from.replace("{shop}",()=>shop):"",pay:t["msg"+o.payment]||""};
   // A cancelled order opens an empty chat instead of a confirmation.
   const text=o.delivery==="cancelled"?"":t.msg.replace(/\{(\w+)\}/g,(m,k)=>values[k]);
   wa.href="https://wa.me/"+phone+(text?"?text="+encodeURIComponent(text):"");
@@ -135,8 +139,8 @@ function contactRow(o){
 function render(){
   const t=T[lang], q=$("search").value.trim().toLowerCase(), f=$("filter").value;
   const live=orders.filter(o=>o.delivery!=="cancelled"), day=new Date().toDateString();
-  $("today").textContent=money(live.filter(o=>new Date(o.date).toDateString()===day).reduce((s,o)=>s+o.price,0));
-  $("owed").textContent=money(live.filter(o=>o.payment!=="paid").reduce((s,o)=>s+o.price,0));
+  $("today").textContent=money(live.filter(o=>new Date(o.date).toDateString()===day).reduce((s,o)=>s+total(o),0));
+  $("owed").textContent=money(live.filter(o=>o.payment!=="paid").reduce((s,o)=>s+total(o),0));
   $("toship").textContent=orders.filter(o=>o.delivery==="preparing").length;
   const shown=orders.filter(o=>
     [o.customer,o.phone,o.item].join(" ").toLowerCase().includes(q) &&
@@ -148,8 +152,8 @@ function render(){
     del.onclick=()=>{if(confirm(t.confirm)) run("saving",async()=>{await removeOrder(o.id);await reload()})};
     actions.append(edit,del);
     const top=el("div",undefined,"top");
-    top.append(el("span",o.customer),el("span",money(o.price)));
-    card.append(top,el("div",o.item),el("div",[o.phone,o.address].filter(Boolean).join(" · "),"muted"),
+    top.append(el("span",o.customer),el("span",money(total(o))));
+    card.append(top,el("div",o.item+" × "+o.qty),el("div",o.fee?t.delivery_fee+": "+money(o.fee):"","muted"),el("div",o.notes,"muted"),el("div",[o.phone,o.address].filter(Boolean).join(" · "),"muted"),
       el("span",t[o.payment]||o.payment,"badge "+o.payment),el("span",t[o.delivery]||o.delivery,"badge "+o.delivery),
       el("div",new Date(o.date).toLocaleDateString("en-GB"),"muted"),contactRow(o),actions);
     return card;
@@ -158,7 +162,7 @@ function render(){
 }
 function openForm(o){
   editing=o; newId=Date.now().toString(36)+Math.random().toString(36).slice(2,6); form.reset(); $("formerror").textContent="";
-  if(o) for(const k of ["customer","phone","address","item","price","payment","delivery"]) form.elements.namedItem(k).value=o[k];
+  if(o) for(const k of ["customer","phone","address","item","price","payment","delivery","qty","fee","notes"]) form.elements.namedItem(k).value=o[k];
   $("dialog").showModal();
 }
 function setLang(){
@@ -173,7 +177,7 @@ function setLang(){
 }
 form.onsubmit=async e=>{
   e.preventDefault();
-  const d=Object.fromEntries(new FormData(form)); d.price=Number(d.price);
+  const d=Object.fromEntries(new FormData(form)); d.price=Number(d.price); d.qty=Number(d.qty); d.fee=Number(d.fee)||0;
   const o=editing?{...editing,...d}:{id:newId,date:new Date().toISOString(),...d};
   if(await run("saving",async()=>{await saveOrder(o,!editing);$("dialog").close();await reload()})) return;
 };
@@ -196,6 +200,12 @@ async function enter(){
   await connect(); await reload(); await showProfile();
   showTab("dash"); $("login").hidden=true; $("app").hidden=false;
 }
+// The shop name is stored on the owner's sheet file, so it follows them to any device.
+$("saveshop").onclick=()=>run("saving",async()=>{
+  const name=$("shopname").value.trim();
+  await api("https://www.googleapis.com/drive/v3/files/"+sheet.id,"PATCH",{appProperties:{shopName:name||null}});
+  shop=name; render();
+});
 $("signin").onclick=()=>run("loading",enter,"select_account");
 $("refresh").onclick=()=>run("loading",reload);
 $("signout").onclick=()=>{forget();location.reload()};

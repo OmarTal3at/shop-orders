@@ -145,3 +145,7 @@ header h1::before{width:42px;height:42px}
 .contact .wa{background:var(--forest);color:#fff}
 .contact .call{color:var(--forest-light)}
 .contact a:hover{filter:brightness(1.15)}
+
+dialog{max-height:90vh;overflow:auto}
+.menu{max-height:75vh;overflow:auto}
+#list .muted:empty{display:none}
