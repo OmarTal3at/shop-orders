@@ -1,6 +1,6 @@
 const T = {
- en:{dashboard:"Dashboard",theme:"Theme",themename:"Charcoal, Forest and Crimson",themenote:"The app's theme",welcome:"Track your shop's orders, payments and deliveries.",toship:"To ship",signin:"Sign in with Google",signout:"Sign out",refresh:"Refresh",opensheet:"Open my Google Sheet",loading:"Loading…",saving:"Saving…",saved:"Saved",expired:"Sign-in failed or ended. Please try again.",scope:"Please sign in again and allow access to Google Drive files.",header:"The sheet's column titles were changed. Restore them, then press Refresh.",gone:"This order is no longer in the sheet. Press Refresh.",neterr:"Not saved or loaded. ",title:"Shop Orders",today:"Today's sales",owed:"Still unpaid",add:"+ New order",search:"Search name, phone or item",all:"All orders",unpaid:"Unpaid only",customer:"Customer",phone:"Phone",address:"Address",item:"Item",price:"Price (EGP)",payment:"Payment",delivery:"Delivery",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",confirm:"Delete this order?",empty:"No orders to show",fail:"Not saved. Browser storage is blocked or full.",bad:"Could not read saved orders. Saving is off to protect them.",waiting:"Waiting",cod:"Cash on delivery",paid:"Paid",preparing:"Preparing",shipped:"Shipped",delivered:"Delivered",hold:"On hold",cancelled:"Cancelled",other:"العربية"},
- ar:{dashboard:"لوحة التحكم",theme:"المظهر",themename:"فحمي وأخضر وقرمزي",themenote:"مظهر التطبيق",welcome:"تابع طلبات متجرك والمدفوعات والتوصيل.",toship:"بانتظار الشحن",signin:"تسجيل الدخول بجوجل",signout:"تسجيل الخروج",refresh:"تحديث",opensheet:"افتح ملف جوجل شيت",loading:"جارٍ التحميل…",saving:"جارٍ الحفظ…",saved:"تم الحفظ",expired:"فشل تسجيل الدخول أو انتهت الجلسة. حاول مرة أخرى.",scope:"سجّل الدخول مرة أخرى واسمح بالوصول إلى ملفات Drive.",header:"تم تغيير عناوين الأعمدة في الملف. أعدها ثم اضغط تحديث.",gone:"هذا الطلب لم يعد في الملف. اضغط تحديث.",neterr:"لم يتم الحفظ أو التحميل. ",title:"طلبات المتجر",today:"مبيعات اليوم",owed:"لم يُدفع بعد",add:"+ طلب جديد",search:"ابحث بالاسم أو الهاتف أو المنتج",all:"كل الطلبات",unpaid:"غير المدفوعة فقط",customer:"العميل",phone:"الهاتف",address:"العنوان",item:"المنتج",price:"السعر (جنيه)",payment:"الدفع",delivery:"التوصيل",save:"حفظ",cancel:"إلغاء",edit:"تعديل",del:"حذف",confirm:"حذف هذا الطلب؟",empty:"لا توجد طلبات",fail:"لم يتم الحفظ. تخزين المتصفح ممتلئ أو محظور.",bad:"تعذرت قراءة الطلبات المحفوظة. أُوقف الحفظ لحمايتها.",waiting:"في الانتظار",cod:"الدفع عند الاستلام",paid:"مدفوع",preparing:"قيد التجهيز",shipped:"تم الشحن",delivered:"تم التسليم",hold:"معلق",cancelled:"ملغي",other:"English"}
+ en:{installtitle:"Install Shop Orders",install:"Install",installhint:"Add to your home screen for one-tap access",ioshint:"Tap Share, then Add to Home Screen",dashboard:"Dashboard",theme:"Theme",themename:"Charcoal, Forest and Crimson",themenote:"The app's theme",welcome:"Track your shop's orders, payments and deliveries.",toship:"To ship",signin:"Sign in with Google",signout:"Sign out",refresh:"Refresh",opensheet:"Open my Google Sheet",loading:"Loading…",saving:"Saving…",saved:"Saved",expired:"Sign-in failed or ended. Please try again.",scope:"Please sign in again and allow access to Google Drive files.",header:"The sheet's column titles were changed. Restore them, then press Refresh.",gone:"This order is no longer in the sheet. Press Refresh.",neterr:"Not saved or loaded. ",title:"Shop Orders",today:"Today's sales",owed:"Still unpaid",add:"+ New order",search:"Search name, phone or item",all:"All orders",unpaid:"Unpaid only",customer:"Customer",phone:"Phone",address:"Address",item:"Item",price:"Price (EGP)",payment:"Payment",delivery:"Delivery",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",confirm:"Delete this order?",empty:"No orders to show",fail:"Not saved. Browser storage is blocked or full.",bad:"Could not read saved orders. Saving is off to protect them.",waiting:"Waiting",cod:"Cash on delivery",paid:"Paid",preparing:"Preparing",shipped:"Shipped",delivered:"Delivered",hold:"On hold",cancelled:"Cancelled",other:"العربية"},
+ ar:{installtitle:"ثبّت تطبيق طلبات المتجر",install:"تثبيت",installhint:"أضفه للشاشة الرئيسية وافتحه بضغطة",ioshint:"اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية",dashboard:"لوحة التحكم",theme:"المظهر",themename:"فحمي وأخضر وقرمزي",themenote:"مظهر التطبيق",welcome:"تابع طلبات متجرك والمدفوعات والتوصيل.",toship:"بانتظار الشحن",signin:"تسجيل الدخول بجوجل",signout:"تسجيل الخروج",refresh:"تحديث",opensheet:"افتح ملف جوجل شيت",loading:"جارٍ التحميل…",saving:"جارٍ الحفظ…",saved:"تم الحفظ",expired:"فشل تسجيل الدخول أو انتهت الجلسة. حاول مرة أخرى.",scope:"سجّل الدخول مرة أخرى واسمح بالوصول إلى ملفات Drive.",header:"تم تغيير عناوين الأعمدة في الملف. أعدها ثم اضغط تحديث.",gone:"هذا الطلب لم يعد في الملف. اضغط تحديث.",neterr:"لم يتم الحفظ أو التحميل. ",title:"طلبات المتجر",today:"مبيعات اليوم",owed:"لم يُدفع بعد",add:"+ طلب جديد",search:"ابحث بالاسم أو الهاتف أو المنتج",all:"كل الطلبات",unpaid:"غير المدفوعة فقط",customer:"العميل",phone:"الهاتف",address:"العنوان",item:"المنتج",price:"السعر (جنيه)",payment:"الدفع",delivery:"التوصيل",save:"حفظ",cancel:"إلغاء",edit:"تعديل",del:"حذف",confirm:"حذف هذا الطلب؟",empty:"لا توجد طلبات",fail:"لم يتم الحفظ. تخزين المتصفح ممتلئ أو محظور.",bad:"تعذرت قراءة الطلبات المحفوظة. أُوقف الحفظ لحمايتها.",waiting:"في الانتظار",cod:"الدفع عند الاستلام",paid:"مدفوع",preparing:"قيد التجهيز",shipped:"تم الشحن",delivered:"تم التسليم",hold:"معلق",cancelled:"ملغي",other:"English"}
 };
 const PAY=["waiting","cod","paid"], SHIP=["preparing","shipped","delivered","hold","cancelled"];
 const $=id=>document.getElementById(id), form=$("form");
@@ -143,6 +143,7 @@ function setLang(){
   document.querySelectorAll(".lang").forEach(b=>b.textContent=t.other); $("search").placeholder=t.search;
   options($("filter"),["all","unpaid"]); options(form.elements.payment,PAY); options(form.elements.delivery,SHIP);
   $("error").textContent="";
+  installText();
   render();
 }
 form.onsubmit=async e=>{
@@ -190,3 +191,26 @@ async function restore(){
   if(!await run("loading",enter)) $("signin").hidden=false;
 }
 restore();
+
+// Install banner
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+let installPrompt=null;
+function isIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)}
+function installText(){$("installtext").textContent=T[lang][isIOS()?"ioshint":"installhint"]}
+function showInstall(on){
+  let dismissed=false;
+  try{dismissed=!!localStorage.getItem("noinstall")}catch{}
+  const show=on && !dismissed && !window.matchMedia?.("(display-mode: standalone)").matches && !navigator.standalone;
+  $("install").hidden=!show; document.body.classList.toggle("installing",show);
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;showInstall(true)});
+window.addEventListener("appinstalled",()=>showInstall(false));
+$("installbtn").onclick=async()=>{
+  if(!installPrompt) return;
+  installPrompt.prompt(); await installPrompt.userChoice;
+  installPrompt=null; showInstall(false);
+};
+$("installclose").onclick=()=>{try{localStorage.setItem("noinstall","1")}catch{}showInstall(false)};
+installText();
+// iPhones have no install button, so show the steps instead.
+if(isIOS()){$("installbtn").hidden=true;showInstall(true)}

@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shop Orders</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16181a">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -77,6 +80,13 @@
     </div>
   </form>
 </dialog>
+
+<aside id="install" hidden>
+  <img src="icon-192.png" alt="">
+  <div><b data-t="installtitle"></b><span id="installtext"></span></div>
+  <button class="primary" id="installbtn" data-t="install"></button>
+  <button id="installclose" aria-label="Close">✕</button>
+</aside>
 
 <script src="script.js"></script>
 <script src="https://accounts.google.com/gsi/client" async onload="initGoogle()"></script>
