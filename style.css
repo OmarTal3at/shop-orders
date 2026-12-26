@@ -133,3 +133,8 @@ header .actions{align-items:center}
 #installclose{background:transparent;border:0;padding:4px 8px;color:var(--muted)}
 body.installing{padding-bottom:100px}
 body.installing #add{bottom:104px}
+
+/* App logo */
+#login h1::before,header h1::before{background:url(icon-192.png) center/cover}
+#login h1::before{width:112px;height:112px}
+header h1::before{width:42px;height:42px}
