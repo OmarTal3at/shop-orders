@@ -1,0 +1,177 @@
+const T = {
+ en:{dashboard:"Dashboard",theme:"Theme",themename:"Charcoal, Forest and Crimson",themenote:"The app's theme",welcome:"Track your shop's orders, payments and deliveries.",toship:"To ship",signin:"Sign in with Google",signout:"Sign out",refresh:"Refresh",opensheet:"Open my Google Sheet",loading:"Loading…",saving:"Saving…",saved:"Saved",expired:"Sign-in failed or ended. Please try again.",scope:"Please sign in again and allow access to Google Drive files.",header:"The sheet's column titles were changed. Restore them, then press Refresh.",gone:"This order is no longer in the sheet. Press Refresh.",neterr:"Not saved or loaded. ",title:"Shop Orders",today:"Today's sales",owed:"Still unpaid",add:"+ New order",search:"Search name, phone or item",all:"All orders",unpaid:"Unpaid only",customer:"Customer",phone:"Phone",address:"Address",item:"Item",price:"Price (EGP)",payment:"Payment",delivery:"Delivery",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",confirm:"Delete this order?",empty:"No orders to show",fail:"Not saved. Browser storage is blocked or full.",bad:"Could not read saved orders. Saving is off to protect them.",waiting:"Waiting",cod:"Cash on delivery",paid:"Paid",preparing:"Preparing",shipped:"Shipped",delivered:"Delivered",hold:"On hold",cancelled:"Cancelled",other:"العربية"},
+ ar:{dashboard:"لوحة التحكم",theme:"المظهر",themename:"فحمي وأخضر وقرمزي",themenote:"مظهر التطبيق",welcome:"تابع طلبات متجرك والمدفوعات والتوصيل.",toship:"بانتظار الشحن",signin:"تسجيل الدخول بجوجل",signout:"تسجيل الخروج",refresh:"تحديث",opensheet:"افتح ملف جوجل شيت",loading:"جارٍ التحميل…",saving:"جارٍ الحفظ…",saved:"تم الحفظ",expired:"فشل تسجيل الدخول أو انتهت الجلسة. حاول مرة أخرى.",scope:"سجّل الدخول مرة أخرى واسمح بالوصول إلى ملفات Drive.",header:"تم تغيير عناوين الأعمدة في الملف. أعدها ثم اضغط تحديث.",gone:"هذا الطلب لم يعد في الملف. اضغط تحديث.",neterr:"لم يتم الحفظ أو التحميل. ",title:"طلبات المتجر",today:"مبيعات اليوم",owed:"لم يُدفع بعد",add:"+ طلب جديد",search:"ابحث بالاسم أو الهاتف أو المنتج",all:"كل الطلبات",unpaid:"غير المدفوعة فقط",customer:"العميل",phone:"الهاتف",address:"العنوان",item:"المنتج",price:"السعر (جنيه)",payment:"الدفع",delivery:"التوصيل",save:"حفظ",cancel:"إلغاء",edit:"تعديل",del:"حذف",confirm:"حذف هذا الطلب؟",empty:"لا توجد طلبات",fail:"لم يتم الحفظ. تخزين المتصفح ممتلئ أو محظور.",bad:"تعذرت قراءة الطلبات المحفوظة. أُوقف الحفظ لحمايتها.",waiting:"في الانتظار",cod:"الدفع عند الاستلام",paid:"مدفوع",preparing:"قيد التجهيز",shipped:"تم الشحن",delivered:"تم التسليم",hold:"معلق",cancelled:"ملغي",other:"English"}
+};
+const PAY=["waiting","cod","paid"], SHIP=["preparing","shipped","delivered","hold","cancelled"];
+const $=id=>document.getElementById(id), form=$("form");
+let lang="en", orders=[], editing=null, newId=null, busy=false;
+const CLIENT_ID="861080125604-mschtcrasv3ff6a1qs952hir8k49gj9n.apps.googleusercontent.com";
+const SCOPE="https://www.googleapis.com/auth/drive.file";
+const HEAD=["ID","Date","Customer","Phone","Address","Item","Price","Payment","Delivery"];
+const KEYS=["id","date","customer","phone","address","item","price","payment","delivery"];
+const SHEETS="https://sheets.googleapis.com/v4/spreadsheets/";
+let token=null, expires=0, tokenClient, waiting, sheet=null;
+
+function remember(){try{localStorage.setItem("session",JSON.stringify({token,expires}))}catch{}}
+function forget(){token=null;try{localStorage.removeItem("session")}catch{}}
+const fail=key=>Object.assign(new Error(key),{key});
+// Must be called directly from a click, so the browser allows the Google window.
+function ensureToken(prompt){
+  if(token && Date.now()<expires && prompt===undefined) return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    waiting={resolve,reject};
+    tokenClient.requestAccessToken({prompt:prompt||""});
+  });
+}
+function initGoogle(){
+  tokenClient=google.accounts.oauth2.initTokenClient({
+    client_id:CLIENT_ID, scope:SCOPE,
+    callback:r=>{
+      if(r.error) return waiting.reject(fail("expired"));
+      if(!google.accounts.oauth2.hasGrantedAllScopes(r,SCOPE)) return waiting.reject(fail("scope"));
+      token=r.access_token; expires=Date.now()+(r.expires_in-60)*1000; remember(); waiting.resolve();
+    },
+    error_callback:()=>waiting.reject(fail("expired"))
+  });
+  $("signin").disabled=false;
+}
+async function api(url,method="GET",body){
+  const r=await fetch(url,{method,headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:body&&JSON.stringify(body)});
+  if(r.status===401){forget(); throw fail("expired")}
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.error?.message||"HTTP "+r.status);
+  return data;
+}
+const range=a=>encodeURIComponent("'"+sheet.tab.replace(/'/g,"''")+"'!"+a);
+const values=a=>SHEETS+sheet.id+"/values/"+range(a);
+const writeRow=(n,row)=>api(values("A"+n+":I"+n)+"?valueInputOption=RAW","PUT",{values:[row]});
+
+// Finds the sheet this app made earlier, or creates it on first sign-in.
+async function connect(){
+  const q=encodeURIComponent("appProperties has { key='shopOrders' and value='1' } and trashed=false");
+  const found=await api("https://www.googleapis.com/drive/v3/files?q="+q+"&orderBy=createdTime&fields=files(id)");
+  const id=found.files[0]?.id || (await api("https://www.googleapis.com/drive/v3/files","POST",{name:"My Shop Orders",mimeType:"application/vnd.google-apps.spreadsheet",appProperties:{shopOrders:"1"}})).id;
+  const meta=await api(SHEETS+id+"?fields=sheets.properties(sheetId,title)");
+  const p=meta.sheets[0].properties;
+  sheet={id,tab:p.title,tabId:p.sheetId};
+  $("sheetlink").href="https://docs.google.com/spreadsheets/d/"+id;
+}
+async function readRows(){
+  const rows=(await api(values("A:I")+"?valueRenderOption=UNFORMATTED_VALUE")).values||[];
+  if(!rows.length){await writeRow(1,HEAD); return [HEAD]}
+  if(HEAD.some((h,i)=>rows[0][i]!==h)) throw fail("header");
+  return rows;
+}
+// The sheet holds readable English words; the app uses short codes.
+const code=(v,list)=>list.find(k=>T.en[k].toLowerCase()===String(v??"").trim().toLowerCase())||String(v??"");
+function toRow(o){return KEYS.map(k=>k==="payment"||k==="delivery"?T.en[o[k]]||o[k]:o[k]??"")}
+function toOrder(r){
+  const o=Object.fromEntries(KEYS.map((k,i)=>[k,String(r[i]??"")]));
+  o.price=Number(r[6])||0; o.payment=code(o.payment,PAY); o.delivery=code(o.delivery,SHIP);
+  return o;
+}
+async function reload(){
+  const rows=await readRows();
+  orders=rows.slice(1).filter(r=>r[0]).map(toOrder).reverse();
+  render();
+}
+const rowNumber=(rows,id)=>rows.findIndex((r,i)=>i>0 && String(r[0])===id)+1;
+async function saveOrder(o,isNew){
+  const n=rowNumber(await readRows(),o.id);
+  if(n) await writeRow(n,toRow(o));
+  else if(isNew) await api(values("A:I")+":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS","POST",{values:[toRow(o)]});
+  else throw fail("gone");
+}
+async function removeOrder(id){
+  const n=rowNumber(await readRows(),id);
+  if(n) await api(SHEETS+sheet.id+":batchUpdate","POST",{requests:[{deleteDimension:{range:{sheetId:sheet.tabId,dimension:"ROWS",startIndex:n-1,endIndex:n}}}]});
+}
+// Runs one Google action at a time and shows whether it worked.
+async function run(label,job,prompt){
+  if(busy) return false;
+  busy=true; $("error").textContent=$("formerror").textContent="";
+  const auth=ensureToken(prompt);
+  $("status").textContent=T[lang][label];
+  try{
+    await auth; await job();
+    $("status").textContent=label==="saving"?T[lang].saved:"";
+    return true;
+  }catch(e){
+    $("status").textContent="";
+    $("error").textContent=$("formerror").textContent=e.key?T[lang][e.key]:T[lang].neterr+e.message;
+    return false;
+  }finally{busy=false}
+}
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function options(select,keys){const v=select.value;select.replaceChildren(...keys.map(k=>new Option(T[lang][k],k)));if(keys.includes(v))select.value=v}
+const money=n=>n.toLocaleString("en-EG")+" EGP";
+
+function render(){
+  const t=T[lang], q=$("search").value.trim().toLowerCase(), f=$("filter").value;
+  const live=orders.filter(o=>o.delivery!=="cancelled"), day=new Date().toDateString();
+  $("today").textContent=money(live.filter(o=>new Date(o.date).toDateString()===day).reduce((s,o)=>s+o.price,0));
+  $("owed").textContent=money(live.filter(o=>o.payment!=="paid").reduce((s,o)=>s+o.price,0));
+  $("toship").textContent=orders.filter(o=>o.delivery==="preparing").length;
+  const shown=orders.filter(o=>
+    [o.customer,o.phone,o.item].join(" ").toLowerCase().includes(q) &&
+    (f==="all" || (o.payment!=="paid" && o.delivery!=="cancelled")));
+  $("list").replaceChildren(...shown.map(o=>{
+    const card=el("div",undefined,"card"), actions=el("div",undefined,"actions");
+    const edit=el("button",t.edit), del=el("button",t.del,"danger");
+    edit.onclick=()=>openForm(o);
+    del.onclick=()=>{if(confirm(t.confirm)) run("saving",async()=>{await removeOrder(o.id);await reload()})};
+    actions.append(edit,del);
+    const top=el("div",undefined,"top");
+    top.append(el("span",o.customer),el("span",money(o.price)));
+    card.append(top,el("div",o.item),el("div",[o.phone,o.address].filter(Boolean).join(" · "),"muted"),
+      el("span",t[o.payment]||o.payment,"badge "+o.payment),el("span",t[o.delivery]||o.delivery,"badge "+o.delivery),
+      el("div",new Date(o.date).toLocaleDateString("en-GB"),"muted"),actions);
+    return card;
+  }));
+  if(!shown.length) $("list").append(el("p",t.empty));
+}
+function openForm(o){
+  editing=o; newId=Date.now().toString(36)+Math.random().toString(36).slice(2,6); form.reset(); $("formerror").textContent="";
+  if(o) for(const k of ["customer","phone","address","item","price","payment","delivery"]) form.elements.namedItem(k).value=o[k];
+  $("dialog").showModal();
+}
+function setLang(){
+  const t=T[lang];
+  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  document.querySelectorAll(".lang").forEach(b=>b.textContent=t.other); $("search").placeholder=t.search;
+  options($("filter"),["all","unpaid"]); options(form.elements.payment,PAY); options(form.elements.delivery,SHIP);
+  $("error").textContent="";
+  render();
+}
+form.onsubmit=async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(form)); d.price=Number(d.price);
+  const o=editing?{...editing,...d}:{id:newId,date:new Date().toISOString(),...d};
+  if(await run("saving",async()=>{await saveOrder(o,!editing);$("dialog").close();await reload()})) return;
+};
+async function enter(){
+  await connect(); await reload();
+  showTab("dash"); $("login").hidden=true; $("app").hidden=false;
+}
+$("signin").onclick=()=>run("loading",enter,"select_account");
+$("refresh").onclick=()=>run("loading",reload);
+$("signout").onclick=()=>{forget();location.reload()};
+function showTab(id){
+  document.querySelectorAll("[data-tab]").forEach(b=>{const on=b.dataset.tab===id;b.setAttribute("aria-selected",on);$(b.dataset.tab).hidden=!on});
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$("add").onclick=()=>openForm(null);
+$("cancel").onclick=()=>$("dialog").close();
+$("search").oninput=$("filter").onchange=render;
+document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("lang",lang)}catch{}setLang()});
+try{if(localStorage.getItem("lang")==="ar") lang="ar"}catch{}
+setLang();
+async function restore(){
+  try{const s=JSON.parse(localStorage.getItem("session"));if(s&&Date.now()<s.expires){token=s.token;expires=s.expires}}catch{}
+  if(!token) return;
+  $("signin").hidden=true;
+  if(!await run("loading",enter)) $("signin").hidden=false;
+}
+restore();
