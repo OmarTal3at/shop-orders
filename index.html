@@ -73,6 +73,8 @@ const KEYS=["id","date","customer","phone","address","item","price","payment","d
 const SHEETS="https://sheets.googleapis.com/v4/spreadsheets/";
 let token=null, expires=0, tokenClient, waiting, sheet=null;
 
+function remember(){try{localStorage.setItem("session",JSON.stringify({token,expires}))}catch{}}
+function forget(){token=null;try{localStorage.removeItem("session")}catch{}}
 const fail=key=>Object.assign(new Error(key),{key});
 // Must be called directly from a click, so the browser allows the Google window.
 function ensureToken(prompt){
@@ -88,7 +90,7 @@ function initGoogle(){
     callback:r=>{
       if(r.error) return waiting.reject(fail("expired"));
       if(!google.accounts.oauth2.hasGrantedAllScopes(r,SCOPE)) return waiting.reject(fail("scope"));
-      token=r.access_token; expires=Date.now()+(r.expires_in-60)*1000; waiting.resolve();
+      token=r.access_token; expires=Date.now()+(r.expires_in-60)*1000; remember(); waiting.resolve();
     },
     error_callback:()=>waiting.reject(fail("expired"))
   });
@@ -96,7 +98,7 @@ function initGoogle(){
 }
 async function api(url,method="GET",body){
   const r=await fetch(url,{method,headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:body&&JSON.stringify(body)});
-  if(r.status===401){token=null; throw fail("expired")}
+  if(r.status===401){forget(); throw fail("expired")}
   const data=await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(data.error?.message||"HTTP "+r.status);
   return data;
@@ -205,17 +207,25 @@ form.onsubmit=async e=>{
   const o=editing?{...editing,...d}:{id:newId,date:new Date().toISOString(),...d};
   if(await run("saving",async()=>{await saveOrder(o,!editing);$("dialog").close();await reload()})) return;
 };
-$("signin").onclick=()=>run("loading",async()=>{
+async function enter(){
   await connect(); await reload();
   $("app").hidden=false; $("signin").hidden=true;
-},"select_account");
+}
+$("signin").onclick=()=>run("loading",enter,"select_account");
 $("refresh").onclick=()=>run("loading",reload);
-$("signout").onclick=()=>location.reload();
+$("signout").onclick=()=>{forget();location.reload()};
 $("add").onclick=()=>openForm(null);
 $("cancel").onclick=()=>$("dialog").close();
 $("search").oninput=$("filter").onchange=render;
 $("lang").onclick=()=>{lang=lang==="en"?"ar":"en";setLang()};
 setLang();
+async function restore(){
+  try{const s=JSON.parse(localStorage.getItem("session"));if(s&&Date.now()<s.expires){token=s.token;expires=s.expires}}catch{}
+  if(!token) return;
+  $("signin").hidden=true;
+  if(!await run("loading",enter)) $("signin").hidden=false;
+}
+restore();
 </script>
 <script src="https://accounts.google.com/gsi/client" async onload="initGoogle()"></script>
 </body>
