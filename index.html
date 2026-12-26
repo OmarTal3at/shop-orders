@@ -177,7 +177,7 @@ function render(){
   $("list").replaceChildren(...shown.map(o=>{
     const card=el("div",undefined,"card"), actions=el("div",undefined,"actions");
     const edit=el("button",t.edit), del=el("button",t.del);
-    edit.onclick=()=>open(o);
+    edit.onclick=()=>openForm(o);
     del.onclick=()=>{if(confirm(t.confirm)) run("saving",async()=>{await removeOrder(o.id);await reload()})};
     actions.append(edit,del);
     card.append(el("b",o.customer),el("div",o.item+" · "+money(o.price)),el("div",[o.phone,o.address].filter(Boolean).join(" · ")),el("small",(t[o.payment]||o.payment)+" · "+(t[o.delivery]||o.delivery)+" · "+new Date(o.date).toLocaleDateString("en-GB")),actions);
@@ -185,7 +185,7 @@ function render(){
   }));
   if(!shown.length) $("list").append(el("p",t.empty));
 }
-function open(o){
+function openForm(o){
   editing=o; newId=Date.now().toString(36)+Math.random().toString(36).slice(2,6); form.reset(); $("formerror").textContent="";
   if(o) for(const k of ["customer","phone","address","item","price","payment","delivery"]) form.elements.namedItem(k).value=o[k];
   $("dialog").showModal();
@@ -211,7 +211,7 @@ $("signin").onclick=()=>run("loading",async()=>{
 },"select_account");
 $("refresh").onclick=()=>run("loading",reload);
 $("signout").onclick=()=>location.reload();
-$("add").onclick=()=>open(null);
+$("add").onclick=()=>openForm(null);
 $("cancel").onclick=()=>$("dialog").close();
 $("search").oninput=$("filter").onchange=render;
 $("lang").onclick=()=>{lang=lang==="en"?"ar":"en";setLang()};
